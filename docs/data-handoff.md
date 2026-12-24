@@ -31,3 +31,7 @@ python3 tools/extract_bank.py --out .local/exports/zhenti-pipeline-v2
 `exam` CI 检查网页与后端测试、首页内嵌页面和题量的一致性，以及三科 JSON 提取是否成功，不调用 PDF 生成或离线题册打包工具。
 
 迁入文件的说明见 [历史离线包资料](offline-book.md) 和 [PDF 文件归属说明](pdf-roadmap.md)。跨项目实施进度应在 `zhenti-pipeline-v2` 核验。
+
+## 已下架学科
+
+工程图学（`gongtu`）的 93 道题已退出当前题库与常规导出，历史内容保留在 Git 历史。`/exam/gongtu.html` 保留无题目的下架提示页，并继续列入离线更新清单，以兼容仍要求旧科目清单的 Android 客户端；新首页及各科菜单不显示该学科。服务器上的历史作答和注解不删除。

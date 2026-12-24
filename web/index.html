@@ -535,9 +535,6 @@ body { background:#f6f9fd; }
       <button class="subject-tab" type="button" data-page="shezhi" aria-controls="frame-shezhi">
         <span class="tab-icon" aria-hidden="true">设</span><span class="tab-copy"><span class="tab-title">设制</span><span class="tab-meta">255 道题</span></span>
       </button>
-      <button class="subject-tab" type="button" data-page="gongtu" aria-controls="frame-gongtu">
-        <span class="tab-icon" aria-hidden="true">图</span><span class="tab-copy"><span class="tab-title">工图</span><span class="tab-meta">93 道题</span></span>
-      </button>
       <button class="subject-tab" type="button" data-page="yingyu" aria-controls="frame-yingyu">
         <span class="tab-icon" aria-hidden="true">英</span><span class="tab-copy"><span class="tab-title">英语</span><span class="tab-meta">179 道题</span></span>
       </button>
@@ -557,14 +554,12 @@ body { background:#f6f9fd; }
     <iframe id="frame-probability" class="subject-frame" title="概率论刷题" allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="frame-physics" class="subject-frame" title="大物刷题" allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="frame-shezhi" class="subject-frame" title="设制刷题" allow="clipboard-read; clipboard-write"></iframe>
-    <iframe id="frame-gongtu" class="subject-frame" title="工图刷题" allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="frame-yingyu" class="subject-frame" title="英语刷题" allow="clipboard-read; clipboard-write"></iframe>
   </main>
   <script id="payload-marx" type="application/octet-stream"></script>
   <script id="payload-probability" type="application/octet-stream"></script>
   <script id="payload-physics" type="application/octet-stream"></script>
   <script id="payload-shezhi" type="application/octet-stream"></script>
-  <script id="payload-gongtu" type="application/octet-stream"></script>
   <script id="payload-yingyu" type="application/octet-stream"></script>
   <script id="tju-enhancer" type="text/plain">(function () {
 'use strict';
@@ -993,7 +988,7 @@ window.tjuExportStudy = function () {
     });
     box.querySelector('.tju-export-dl').addEventListener('click', function () {
       if (!mdText) return;
-      var fname = '学情报告-' + (({physics:'大学物理',marx:'马原',probability:'概率论',shezhi:'设制',gongtu:'工图',yingyu:'英语'})[SUBJ]||'刷题') +
+      var fname = '学情报告-' + (({physics:'大学物理',marx:'马原',probability:'概率论',shezhi:'设制',yingyu:'英语'})[SUBJ]||'刷题') +
         '-' + (selC.options[selC.selectedIndex].text) + (selS.value === '-1' ? '' : '-' + selS.value) +
         '-' + new Date().toISOString().slice(0, 10) + '.md';
       if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function') {
@@ -1042,7 +1037,7 @@ window.tjuBuildStudyMd = function (chapterLabel, section, secOrder) {
   Object.keys(bySec).forEach(function (s) { if (order.indexOf(s) < 0) order.push(s); });
 
   var L = [];
-  var subjName = ({physics:'大学物理',marx:'马原',probability:'概率论',shezhi:'设制',gongtu:'工图',yingyu:'英语'})[SUBJ]||'刷题';
+  var subjName = ({physics:'大学物理',marx:'马原',probability:'概率论',shezhi:'设制',yingyu:'英语'})[SUBJ]||'刷题';
   qs.forEach(function (q) {
     var r = records[q.id];
     if (r && r.cleared) { stat.cleared++; return; }

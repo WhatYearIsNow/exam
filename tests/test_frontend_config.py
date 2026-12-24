@@ -84,7 +84,7 @@ class ConfigMarkupTests(unittest.TestCase):
         html = (ROOT / "web/index.html").read_text(encoding="utf-8")
         self.assertLess(len(html.encode("utf-8")), 200 * 1024)
         self.assertIn("fetch(`/exam/${pageId}.html`", html)
-        for subject in ("marx", "physics", "probability", "shezhi", "gongtu", "yingyu"):
+        for subject in ("marx", "physics", "probability", "shezhi", "yingyu"):
             match = re.search(
                 r'<script[^>]*id="payload-' + subject + r'"[^>]*>(.*?)</script>',
                 html,

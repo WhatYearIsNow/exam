@@ -7,6 +7,7 @@
  */
 'use strict';
 var CACHE = 'tju-shell-v2';
+// gongtu remains a retired empty compatibility page so old caches receive the replacement.
 var SUBJECT_PAGE = /^\/exam\/(marx|physics|probability|shezhi|gongtu|yingyu)\.html$/;
 
 function precache(cache, path) {
