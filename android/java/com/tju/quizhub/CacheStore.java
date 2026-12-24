@@ -16,6 +16,7 @@ import java.security.MessageDigest;
  * meta.json 记录内容哈希，供 SiteUpdater 增量比对。写入用 tmp+rename
  * 原子替换，WebView IO 线程随时可读，无需加锁。免运行时权限。 */
 class CacheStore {
+    // gongtu is a retired empty compatibility page, not an active question bank.
     static final String[] SUBJECTS = {
         "marx", "physics", "probability", "shezhi", "gongtu", "yingyu"
     };

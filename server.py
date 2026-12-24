@@ -44,7 +44,9 @@ MAX_SYNC_BODY = 25 * 1024 * 1024      # 作答记录全量同步上限
 MAX_ANNOT_BODY = 4 * 1024 * 1024      # 注解（备注/存疑/AI）上限
 MAX_CHECK_BODY = 1200 * 1024          # AI 校验请求上限（含缩图 base64）
 LLM_TIMEOUT = 90
-SUBJECT_PAGES = ("marx", "physics", "probability", "shezhi", "gongtu", "yingyu")
+SUBJECT_PAGES = ("marx", "physics", "probability", "shezhi", "yingyu")
+# Old Android clients must fetch this retired empty page before replacing their shell.
+RETIRED_SUBJECT_PAGES = ("gongtu",)
 
 _lock = threading.Lock()
 _cfg_cache = None
@@ -553,7 +555,7 @@ class Handler(SimpleHTTPRequestHandler):
         files = {}
         entries = [("/", "index.html"), ("/config.local.js", "config.local.js")]
         entries.extend(("/exam/%s.html" % subject, "exam/%s.html" % subject)
-                       for subject in SUBJECT_PAGES)
+                       for subject in SUBJECT_PAGES + RETIRED_SUBJECT_PAGES)
         for route, name in entries:
             p = os.path.join(self.directory, name)
             try:
